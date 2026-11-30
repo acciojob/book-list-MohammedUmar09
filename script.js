@@ -15,18 +15,18 @@ function addBook(event){
 					<td>${title}</td>
 					<td>${author}</td>
 					<td>${isbn}</td>
-					<td><button class="remove-btn">x</button></td>
+					<td><button class="delete">x</button></td>
 				</tr>
 				`;
 
-let remove = document.querySelector(".remove-btn");
-remove.addEventListener("click", removeRow);
+let rows = document.querySelectorAll(".delete");
+	rows.forEach((row) => {
+		row.addEventListener("click", deleteBook);
+	});
 }
 
-
-
-function removeRow(event){
+function deleteBook(event){
 	let td = event.target.parentElement;
 	let tr = td.parentElement;
-	tr.remove();sdfsf
+	tr.remove();
 }
